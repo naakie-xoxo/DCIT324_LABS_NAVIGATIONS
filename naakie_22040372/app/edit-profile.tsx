@@ -1,0 +1,5 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { Pressable, Text, TextInput, View } from 'react-native';
+import { useProfile } from './_layout';
+export default function EditProfileScreen() { const { profile, updateProfile } = useProfile(); const [name, setName] = useState(profile.name); const [index, setIndex] = useState(profile.index); const [programme, setProgramme] = useState(profile.programme); const [level, setLevel] = useState(profile.level); const [bio, setBio] = useState(profile.bio); const save = () => { updateProfile({ name, index, programme, level, bio }); router.back(); }; return <View><Text>Name</Text><TextInput value={name} onChangeText={setName} /><Text>Index Number</Text><TextInput value={index} onChangeText={setIndex} /><Text>Programme</Text><TextInput value={programme} onChangeText={setProgramme} /><Text>Level</Text><TextInput value={level} onChangeText={setLevel} /><Text>Bio</Text><TextInput value={bio} onChangeText={setBio} /><Pressable onPress={save}><Text>Save Profile</Text></Pressable></View>; }
